@@ -1,0 +1,19 @@
+# ----------------------------
+# Makefile PC (MinGW / GCC)
+# Commande : mingw32-make -f Makefile.pc
+# ----------------------------
+
+CC = gcc
+CFLAGS = -Wall -Wextra -std=c99 -O2 -Isrc
+LDFLAGS = -lgdi32
+
+SRCS = src/main.c src/gfx.c src/map.c src/player.c src/enemies.c src/hornet.c src/false_knight.c simulator/win32_sim.c
+TARGET = hollow_knight_pc.exe
+
+all: $(TARGET)
+
+$(TARGET): $(SRCS)
+	$(CC) $(CFLAGS) $(SRCS) $(LDFLAGS) -o $(TARGET)
+
+clean:
+	del $(TARGET)

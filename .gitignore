@@ -1,0 +1,9 @@
+# Build artifacts
+obj/
+bin/
+*.obj
+*.o
+*.bc
+*.s
+*.map
+!dist/
